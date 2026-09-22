@@ -1,0 +1,54 @@
+.transactions-card {
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+  padding: 32px 24px;
+  background-color: #fff;
+  border-radius: 14px;
+}
+
+.transactions-card h1 {
+  margin: 0 0 28px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.transactions-table th,
+.transactions-table td {
+  padding: 13px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.transactions-table th {
+  border-bottom: 1px solid #dbe4ed;
+  color: #707987;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.transactions-table .amount-income {
+  color: #00865a;
+}
+
+.transactions-table .amount-expense {
+  color: #d62f45;
+}
+
+@media (max-width: 540px) {
+  .transactions-card {
+    padding: 24px 12px;
+  }
+}
