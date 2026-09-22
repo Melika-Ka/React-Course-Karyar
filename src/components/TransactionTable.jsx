@@ -1,10 +1,19 @@
 import './TransactionTable.css';
-
-export default function TransactionTable({ transactions }) {
+import TransactionCards from './TransactionCards';
+export default function TransactionTable({ transactions, onAddTransaction }) {
   return (
     <section className="transactions-card">
-      <h1 id="transactions-title">تراکنش‌ها</h1>
+      <header className="transactions-header">
+        <h1 id="transactions-title">تراکنش‌ها</h1>
 
+        <button
+          type="button"
+          className="add-transaction-button"
+          onClick={onAddTransaction}
+        >
+          افزودن تراکنش آزمایشی
+        </button>
+      </header>
       <div className="table-scroll">
         <table
           className="transactions-table"
@@ -48,6 +57,7 @@ export default function TransactionTable({ transactions }) {
           </tbody>
         </table>
       </div>
+      <TransactionCards transactions={transactions} />
     </section>
   );
 }

@@ -1,14 +1,33 @@
-.transactions-card {
-  width: 100%;
-  max-width: 680px;
-  min-width: 0;
-  padding: 32px 24px;
-  background-color: #fff;
-  border-radius: 14px;
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.transactions-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.add-transaction-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2037ff;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .transactions-card h1 {
-  margin: 0 0 28px;
+  /* margin: 0 0 28px; */
   font-size: 18px;
   font-weight: 600;
   text-align: center;
@@ -50,5 +69,29 @@
 @media (max-width: 540px) {
   .transactions-card {
     padding: 24px 12px;
+  }
+}
+@media (max-width: 540px) {
+  .table-scroll {
+    display: none;
+  }
+
+  .transactions-card {
+    min-height: calc(100dvh - 24px);
+    padding: 20px 12px;
+  }
+
+  .transactions-header {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .transactions-header h1 {
+    font-size: 16px;
+  }
+
+  .add-transaction-button {
+    padding: 9px 10px;
+    font-size: 12px;
   }
 }

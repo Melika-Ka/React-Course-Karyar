@@ -1,0 +1,68 @@
+.transaction-form {
+  display: grid;
+  gap: 18px;
+}
+
+.transaction-form-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.transaction-form-row > input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #dbe4ed;
+  border-radius: 6px;
+  background-color: white;
+  color: #26313e;
+  font: inherit;
+}
+
+.transaction-form-row > input:focus {
+  outline: 2px solid #2037ff;
+  outline-offset: 2px;
+}
+
+.transaction-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.transaction-type-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.transaction-type-options input {
+  margin: 0;
+  accent-color: #2037ff;
+}
+
+.transaction-form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.transaction-form .modal-actions {
+  margin-top: 8px;
+}
+
+@media (max-width: 540px) {
+  .transaction-form-row {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .transaction-form-row > input {
+    font-size: 16px;
+  }
+}
