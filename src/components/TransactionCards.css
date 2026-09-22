@@ -1,0 +1,58 @@
+.transaction-cards {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-mobile-card {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #f8f9fb;
+}
+
+.transaction-mobile-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.transaction-mobile-date {
+  flex-shrink: 0;
+  color: #44505f;
+  font-size: 11px;
+}
+
+.transaction-mobile-amount {
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.transaction-cards .amount-income {
+  color: #00865a;
+}
+
+.transaction-cards .amount-expense {
+  color: #d62f45;
+}
+
+.transaction-mobile-description {
+  margin: 8px 0 0;
+  color: #4b5563;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .transaction-cards {
+    display: grid;
+    gap: 10px;
+  }
+}
