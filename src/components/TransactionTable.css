@@ -95,3 +95,11 @@
     font-size: 12px;
   }
 }
+.transactions-empty {
+  margin: 0;
+  padding: 40px 16px;
+  color: #667085;
+  font-size: 14px;
+  line-height: 2;
+  text-align: center;
+}
