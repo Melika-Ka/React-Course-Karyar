@@ -77,7 +77,6 @@
   }
 
   .transactions-card {
-    min-height: calc(100dvh - 24px);
     padding: 20px 12px;
   }
 

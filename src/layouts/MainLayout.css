@@ -1,0 +1,73 @@
+.site-layout {
+  min-height: 100dvh;
+  background-color: #dce0e3;
+}
+
+.site-content {
+  width: 100%;
+  max-width: 864px;
+  margin-inline: auto;
+  padding: 24px;
+}
+
+.simple-page {
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fff;
+}
+
+.simple-page h1 {
+  margin: 0;
+  color: #26313e;
+  font-size: 20px;
+}
+
+.not-found-page {
+  min-height: calc(100dvh - 112px);
+  display: grid;
+  place-items: center;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 448px;
+  padding: 40px 24px;
+  border-radius: 16px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0 0 16px;
+  color: #2037ff;
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.not-found-image {
+  display: block;
+  width: 100%;
+  max-width: 336px;
+  height: auto;
+  margin: 0 auto 24px;
+}
+.not-found-card h1 {
+  margin: 0;
+  color: #26313e;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 540px) {
+  .site-content {
+    padding: 16px;
+  }
+
+  .not-found-page {
+    min-height: calc(100dvh - 96px);
+  }
+}
