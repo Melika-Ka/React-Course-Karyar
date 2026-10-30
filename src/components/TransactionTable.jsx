@@ -64,7 +64,7 @@ export default function TransactionTable({ transactions, onAddTransaction }) {
               </tbody>
             </table>
           </div>
-          ;
+          
           <TransactionCards transactions={transactions} />
         </>
       )}
