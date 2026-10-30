@@ -1,6 +1,18 @@
 import './TransactionTable.css';
+import { useContext } from 'react';
+import { TransactionContext } from '../context/TransactionContext';
 import TransactionCards from './TransactionCards';
-export default function TransactionTable({ transactions, onAddTransaction }) {
+export default function TransactionTable({
+  onAddTransaction,
+  onEditTransaction,
+}) {
+  const { transactions, dispatch } = useContext(TransactionContext);
+  function handleDeleteTransaction(id) {
+    dispatch({
+      type: 'DELETE_TRANSACTION',
+      payload: id,
+    });
+  }
   return (
     <section className="transactions-card">
       <header className="transactions-header">
@@ -32,6 +44,7 @@ export default function TransactionTable({ transactions, onAddTransaction }) {
                   <th scope="col">درآمد (تومان)</th>
                   <th scope="col">هزینه (تومان)</th>
                   <th scope="col">شرح</th>
+                  <th scope="col">عملیات</th>
                 </tr>
               </thead>
 
@@ -59,16 +72,32 @@ export default function TransactionTable({ transactions, onAddTransaction }) {
                     </td>
 
                     <td>{transaction.description}</td>
+                    <td>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteTransaction(transaction.id)}
+                        aria-label={`حذف تراکنش ${transaction.description}`}
+                      >
+                        حذف
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onEditTransaction(transaction)}
+                        aria-label={`ویرایش تراکنش ${transaction.description}`}
+                      >
+                        ویرایش
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          
-          <TransactionCards transactions={transactions} />
+
+          <TransactionCards onEditTransaction={onEditTransaction} />
         </>
       )}
-      <TransactionCards transactions={transactions} />
+      <TransactionCards />
     </section>
   );
 }

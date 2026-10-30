@@ -1,4 +1,5 @@
 import AddTransactionForm from './AddTransactionForm';
+import EditTransactionForm from './EditTransactionForm';
 import './TransactionModal.css';
 
 function openDialog(element) {
@@ -11,7 +12,9 @@ function closeDialog(event) {
   event.currentTarget.closest('dialog').close();
 }
 
-export default function TransactionModal({ onClose, onConfirm }) {
+export default function TransactionModal({ transaction, onClose }) {
+  const isEditing = transaction != null;
+
   return (
     <dialog
       ref={openDialog}
@@ -20,7 +23,9 @@ export default function TransactionModal({ onClose, onConfirm }) {
       onClose={onClose}
     >
       <header className="modal-header">
-        <h2 id="transaction-modal-title">افزودن تراکنش</h2>
+        <h2 id="transaction-modal-title">
+          {isEditing ? 'ویرایش تراکنش' : 'افزودن تراکنش'}
+        </h2>
 
         <button
           type="button"
@@ -32,10 +37,15 @@ export default function TransactionModal({ onClose, onConfirm }) {
         </button>
       </header>
 
-      <AddTransactionForm
-        onSubmitTransaction={onConfirm}
-        onClose={closeDialog}
-      />
+      {isEditing ? (
+        <EditTransactionForm
+          key={transaction.id}
+          transaction={transaction}
+          onClose={closeDialog}
+        />
+      ) : (
+        <AddTransactionForm onClose={closeDialog} />
+      )}
     </dialog>
   );
 }

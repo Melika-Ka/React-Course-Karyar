@@ -1,6 +1,14 @@
 import './TransactionCards.css';
-
-export default function TransactionCards({ transactions }) {
+import { useContext } from 'react';
+import { TransactionContext } from '../context/TransactionContext';
+export default function TransactionCards(onEditTransaction) {
+  const { transactions, dispatch } = useContext(TransactionContext);
+  function handleDeleteTransaction(id) {
+    dispatch({
+      type: 'DELETE_TRANSACTION',
+      payload: id,
+    });
+  }
   return (
     <ul className="transaction-cards" aria-labelledby="transactions-title">
       {transactions.map((transaction) => (
@@ -28,6 +36,20 @@ export default function TransactionCards({ transactions }) {
           <p className="transaction-mobile-description">
             {transaction.description}
           </p>
+          <button
+            type="button"
+            onClick={() => handleDeleteTransaction(transaction.id)}
+            aria-label={`حذف تراکنش ${transaction.description}`}
+          >
+            حذف
+          </button>
+          <button
+            type="button"
+            onClick={() => onEditTransaction(transaction)}
+            aria-label={`ویرایش تراکنش ${transaction.description}`}
+          >
+            ویرایش
+          </button>
         </li>
       ))}
     </ul>

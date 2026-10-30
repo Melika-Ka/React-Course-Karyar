@@ -1,16 +1,14 @@
-import { useState } from 'react';
 import './AddTransactionForm.css';
+import { useContext, useState } from 'react';
+import { TransactionContext } from '../context/TransactionContext';
+export default function AddTransactionForm({ onClose }) {
+  const { dispatch } = useContext(TransactionContext);
 
-export default function AddTransactionForm({
-  onSubmitTransaction,
-  onClose,
-}) {
   const [date, setDate] = useState('');
   const [amount, setAmount] = useState('');
   const [type, setType] = useState('income');
   const [description, setDescription] = useState('');
   const [error, setError] = useState('');
-
   function handleSubmit(event) {
     event.preventDefault();
     setError('');
@@ -46,7 +44,16 @@ export default function AddTransactionForm({
       description: cleanDescription,
     };
 
-    onSubmitTransaction(transactionData);
+    const newTransaction = {
+      ...transactionData,
+      id: crypto.randomUUID(),
+    };
+
+    dispatch({
+      type: 'ADD_TRANSACTION',
+      payload: newTransaction,
+    });
+
     onClose(event);
   }
 
@@ -128,10 +135,7 @@ export default function AddTransactionForm({
       )}
 
       <div className="modal-actions">
-        <button
-          type="submit"
-          className="modal-button modal-button-primary"
-        >
+        <button type="submit" className="modal-button modal-button-primary">
           ثبت
         </button>
 
