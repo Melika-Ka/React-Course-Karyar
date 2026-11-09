@@ -1,7 +1,7 @@
 import './TransactionCards.css';
 import { useContext } from 'react';
 import { TransactionContext } from '../context/TransactionContext';
-export default function TransactionCards(onEditTransaction) {
+export default function TransactionCards({ onEditTransaction }) {
   const { transactions, dispatch } = useContext(TransactionContext);
   function handleDeleteTransaction(id) {
     dispatch({

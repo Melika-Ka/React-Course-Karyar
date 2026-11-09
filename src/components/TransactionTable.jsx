@@ -97,7 +97,6 @@ export default function TransactionTable({
           <TransactionCards onEditTransaction={onEditTransaction} />
         </>
       )}
-      <TransactionCards />
     </section>
   );
 }
